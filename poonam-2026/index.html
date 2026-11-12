@@ -39,6 +39,19 @@ a{color:var(--plum2)} svg{display:block}
 ul.dots{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 ul.dots li{display:flex;gap:10px;line-height:1.6}
 ul.dots li::before{content:"\2726";color:var(--gold);flex:0 0 auto}
+.hd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.hd-grid div{background:var(--well);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.hd-grid span{font:10.5px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.hd-grid b{font:500 18px/1.25 var(--serif);color:var(--plum)}
+.hd-grid small{font-size:13.5px;color:var(--soft);line-height:1.45}
+.centers{display:flex;flex-wrap:wrap;gap:8px}
+.centers span{padding:6px 12px;border-radius:99px;font-size:13.5px;border:1px solid var(--rule);color:var(--soft)}
+.centers span.on{background:linear-gradient(135deg,#a8823e,#7c58a3);color:#fff;border-color:transparent}
+.open-c{border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.open-c:first-of-type{border-top:0;padding-top:0}
+.open-c b{font:500 17px var(--serif);color:var(--plum)}
+.open-c p{margin:0;line-height:1.6}
+.open-c .from{font-size:14px;color:var(--dim);font-style:italic}
 
 /* ===== Shell ===== */
 .app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
@@ -500,6 +513,7 @@ const COURSE = [
         ${pc(latest.id, 'spark', 'Latest session', latest.short, latest.sub)}
         ${pc('calls', 'chat', 'All sessions', SESSIONS.length + ' sessions', 'Every call, newest first.')}
         ${pc('plan', 'pen', 'Your plan', 'Episode 1', 'The one focus right now, and your rhythm.')}
+        ${pc('design', 'gem', 'Your Design', 'Manifestor', 'Your chart, read alongside our sessions.')}
         ${pc('tools', 'heart', 'Practices', 'Daily', 'Anchors, meditation and tapping.')}
       </div>
       <div><div class="rung-head"><b>What we’ve uncovered</b><span>${TOPICS.length} breakthroughs</span></div>
@@ -530,6 +544,70 @@ const COURSE = [
         <li>A strict hour-by-hour daily schedule</li><li>The perfect podcast setup</li><li>Starting acting, singing, dance and the podcast all at once</li></ul></div>
       <div class="box"><span class="k">Your July goals, honestly</span><p>Where is each one now, and what got in the way? No shame, just honest. Your notes save on this device.</p>
         ${goals.map(([k, g]) => `<div class="goal"><b>${g}</b><input type="text" data-key="goal-${k}" maxlength="160" placeholder="Where it is, what got in the way"></div>`).join('')}</div>`,
+
+    design: () => `<div class="head"><span class="eyebrow">Your Human Design · read alongside our sessions</span><h2 class="h2">Built to <em>go first</em></h2>
+        <p class="lede">I took your chart and laid it next to everything we’ve talked about since July. So much of what you’ve felt has a reason in your design. Read this slowly, and bring whatever lights up to our next call. Human Design doesn’t decide what you’re allowed to do. It shows you how you do it best.</p></div>
+      <div class="box key"><span class="k">The good news first</span><h3 class="h3">Go, go, go. Post, post, post.</h3>
+        <p>The clearest message Spirit has given you is to move and to post. When we look at your chart, that message is right on. You are a Manifestor, one of the few people built to start things without waiting for permission or an invitation. Your Design Sun is in Gate 53, the gate of beginnings. Your life theme, the Left Angle Cross of Endeavour, is about effort and initiative that moves other people.</p>
+        <p>So the urgency you described in July, <em>“the more time I delay it, the more time I’m not living in my purpose,”</em> isn’t impatience. It’s your design asking to be used.</p></div>
+      <div class="box"><span class="k">Your chart at a glance</span><div class="hd-grid">
+        <div><span>Type</span><b>Manifestor</b><small>The initiator. Here to start things others join.</small></div>
+        <div><span>Strategy</span><b>Inform</b><small>Tell the people affected before you act.</small></div>
+        <div><span>Authority</span><b>Splenic</b><small>A quiet, instant knowing. It speaks once.</small></div>
+        <div><span>Profile</span><b>6/2</b><small>The Role Model and the Hermit.</small></div>
+        <div><span>Not-self signal</span><b>Anger</b><small>Shows up when you feel controlled or unheard.</small></div>
+        <div><span>Signature</span><b>Peace</b><small>How it feels when you’re living your design.</small></div>
+        <div><span>Definition</span><b>Single</b><small>Your energy flows as one. You don’t need others to feel whole.</small></div>
+        <div><span>Life theme</span><b>Left Angle Cross of Endeavour</b><small>48/21 | 53/54</small></div></div>
+        <span class="k" style="margin-top:6px">Your centers</span>
+        <div class="centers"><span class="on">Throat</span><span class="on">Spleen</span><span class="on">Root</span><span>Head</span><span>Ajna</span><span>G (identity)</span><span>Heart</span><span>Sacral</span><span>Solar Plexus</span></div>
+        <p class="note">Filled ones are defined: steady, reliable energy that is always yours. Open ones take in energy from the people and places around you. They’re where you’re most sensitive, and where you can become very wise.</p></div>
+      <div class="box"><span class="k">Your creative gifts, in your chart</span><ul class="dots">
+        <li><span><b>The Channel of the Wavelength (16 to 48), “talent.”</b> This is the channel of skill that turns into mastery through practice and depth. Acting, singing and dance are written right into your design. It also explains something you said in August: you know repetition is what makes you better.</span></li>
+        <li><span><b>The Channel of Transformation (32 to 54), “drive.”</b> Ambition, rising, and wanting your work to go somewhere real. This is the part of you that wants financial sovereignty and a permanent foundation, not a transient life.</span></li>
+        <li><span><b>Gate 33, the storyteller.</b> Stepping back, reflecting, then sharing what you’ve lived. This is your podcast. “Unsettled” is exactly what this gate does.</span></li>
+        <li><span><b>Gate 1, creative self-expression, and Gate 7, leadership.</b> Being uniquely you, and showing others the way by doing it. This is your North Star in chart form: art that gives people permission to be who they are.</span></li>
+        <li><span><b>Your voice comes from instinct.</b> Your Throat connects through your Spleen down to your Root. You speak best in the moment, when it’s raw and true. Polished and overthought is not your lane. Remember the reel that reached 780k people? It came straight from that instinct.</span></li></ul></div>
+      <div class="box"><span class="k">What our sessions already showed us</span>
+        <div class="open-c"><b>Open Sacral · energy that comes in waves</b>
+          <p>You don’t have a steady work battery, so grinding for hours burns you out fast. This is why everything you’ve finished came from obsession, not a schedule. It explains the soul exhaustion in July, and why cooking and meal prep drained you. This doesn’t mean practice less. Your talent channel needs repetition. It means practice in focused bursts while the fire is on, then truly rest.</p>
+          <p class="from">From Jul 14, Aug 27 and Oct 27</p></div>
+        <div class="open-c"><b>Open G center · direction from your surroundings</b>
+          <p>Your sense of who you are and where you’re going is shaped by your people and places. That’s why the void can feel so loud, and why the move from LA hit so deep. You don’t find yourself by figuring it out. You find yourself by being in the right rooms. Your North Star is your fixed point, so you don’t have to have it all figured out.</p>
+          <p class="from">From Jul 14 and your October questions</p></div>
+        <div class="open-c"><b>Open Heart · the pressure to prove your worth</b>
+          <p>This is where the not-chosen wound lives, and the comparison to milestones and to younger peers. Open Hearts have nothing to prove. Your worth was never a task. That is your anchor sentence: <em>“You are enough and loved just the way you are.”</em></p>
+          <p class="from">From Aug 27 and Oct 27</p></div>
+        <div class="open-c"><b>Open Solar Plexus · you feel everyone’s emotions</b>
+          <p>This is why the backlash after the reel hit your nervous system so hard. You were feeling the anger of thousands of strangers. It also helps explain the old pull to stay quiet and keep the peace. Your September affirmation is the medicine: <em>“It is not mine to carry.”</em></p>
+          <p class="from">From Sep 22</p></div>
+        <div class="open-c"><b>Open Head and Ajna · the overthinking loop</b>
+          <p>Mental pressure is not yours to solve. The podcast setup, the show name, the twin flame questions, wanting certainty from readings: that’s an open mind looking for something solid. Your answers come from your Spleen, not your head. That’s why journaling and voice memos, instead of asking outward, were such a good choice.</p>
+          <p class="from">From Aug 27, Sep 22 and Oct 27</p></div></div>
+      <div class="box"><span class="k">How you make decisions</span>
+        <p><b>Your Spleen speaks once, quietly, and in the moment.</b> A yes or no in your body, before your mind catches up. If you need an hour to talk yourself into something, that’s your mind. Your Spleen already answered in the first second.</p>
+        <p>Your Spleen also holds three fears that are not your intuition: the fear of not being enough (Gate 48), the fear of failing (Gate 32), and the fear of the future (Gate 57). Imposter syndrome, “am I too late,” and decision paralysis all live here. Notice them. They are not your guidance.</p>
+        <p class="say">“I see clearly. I trust what I see.”<small>Your affirmation, Sep 22</small></p></div>
+      <div class="box"><span class="k">Your 6/2 profile and your age</span>
+        <p><b>The 6th line gets wiser with time.</b> In the first part of life it learns through trial and error. Around thirty it climbs onto the roof, steps back and integrates. Later it comes down as the role model, the person whose lived life is the lesson. Your design literally grows into its authority with age. More life means more wisdom to share, just like we said in October.</p>
+        <p><b>The 2nd line is the natural, the hermit.</b> You need private time to practice and create, and you shine when someone calls you out. So rehearse in private. Then share the result. Posting is how the world finds you to call you out.</p>
+        <p class="note">This is not a reason to wait until you’re older. The roof is a place to share from, not hide on.</p></div>
+      <div class="box"><span class="k">Your strategy: inform, then go</span>
+        <p>Manifestors move fast, and people around them can feel blindsided. When others resist, it can feel like being controlled, and that’s where the anger comes from. You named that anger in July and again before our October session. The fix is simple: <b>tell people what you’re about to do, then do it.</b> You’re not asking permission. You’re letting them know.</p>
+        <ul class="dots"><li>Your family: “Tuesdays and Thursdays are my art days.”</li><li>Your audience: “Episode 1 drops Monday.”</li><li>Me: send the link when it’s live.</li></ul>
+        <p>When you feel anger rising, ask: <em>where am I being controlled, or who didn’t I inform?</em></p></div>
+      <div class="box key"><span class="k">Your action plan</span><h3 class="h3">Working with your energy, not against it</h3><div class="stack">
+        <div class="step"><span class="num">1</span><div><b>Announce, then publish Episode 1.</b> If it isn’t out yet, post the date first. Telling people is your strategy, and it makes it real.</div></div>
+        <div class="step"><span class="num">2</span><div><b>Keep 3 art days and 3 business days, plus a real rest day.</b> On art days, work in bursts while the energy is on. When it’s gone, stop without guilt.</div></div>
+        <div class="step"><span class="num">3</span><div><b>One short practice rep a day for your talent.</b> 20 minutes of dance, voice or a scene, rotating. Record it privately. Post the ones that feel alive.</div></div>
+        <div class="step"><span class="num">4</span><div><b>Post on the impulse.</b> When the idea hits, film it and share it that day. Dance first, then podcast clips, then acting skits. Done and raw beats perfect.</div></div>
+        <div class="step"><span class="num">5</span><div><b>Use the one-second test.</b> Before a decision, notice the first body yes or no. If you’re overthinking it, go back to that first hit.</div></div>
+        <div class="step"><span class="num">6</span><div><b>Clear what isn’t yours, every day.</b> After posting or a hard day, ask “Is this mine?” Then use your meditation or tapping round. Read comments in one short window, not all day.</div></div></div></div>
+      <div class="box"><span class="k">Bring these to our next call</span><ul class="dots">
+        <li>Which part of this felt most true in your body?</li>
+        <li>Where has anger shown up lately, and who did you not get to inform?</li>
+        <li>What does a burst day look like for you, and what does real rest look like?</li>
+        <li>What would you start this week if you trusted your first instinct?</li></ul></div>`,
 
     tools: () => `<div class="head"><span class="eyebrow">Practices</span><h2 class="h2">Tools for <em>coming home</em></h2>
         <p class="lede">Small things you can do on any day, especially the hard ones.</p></div>
@@ -583,6 +661,7 @@ const COURSE = [
       ...SESSIONS.map((s, i) => [s.id, `${s.short} · ${s.title}`, i ? 'chat' : 'spark', s.sub, i ? '' : 'Latest']),
       ['calls', 'All sessions', 'play', SESSIONS.length + ' sessions'],
       ['plan', 'Your plan', 'pen', 'Episode 1 and your rhythm'],
+      ['design', 'Your Design', 'gem', 'Human Design, with our sessions', 'New'],
       ['tools', 'Practices', 'heart', 'Anchors, meditation, tapping'],
       ['journal', 'Journal', 'book', 'Your reflection space']]],
     ['Academy', [['academy', 'Manifest Your Union', 'gem', 'Course and reward']]],
