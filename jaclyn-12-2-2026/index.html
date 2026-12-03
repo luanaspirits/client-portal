@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jaclyn · Your Union Blueprint 2027 Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;350;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#1f1530;--card:#2f2147;--card2:#271b3c;--gold:#d8b86a;--violet:#b79cf0;--lav:#d9c9f7;--text:#efe6f6;--muted:#b9a9cf;--line:rgba(183,156,240,.22)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html{background:#170f25}
+body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0%,#3a2760 0%,#1f1530 60%,#170f25 100%) no-repeat,#170f25;color:var(--text);font-family:'Jost',system-ui,sans-serif;font-weight:350;font-size:16.5px;line-height:1.7;min-height:100vh}
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sparkles i{position:absolute;border-radius:50%;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:.95}}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+header{text-align:center;padding:52px 18px 40px;position:relative;z-index:1}
+header .frame{position:absolute;inset:14px;border:1px solid rgba(216,184,106,.45);pointer-events:none;border-radius:4px}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.24em;font-size:11px;color:var(--gold)}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(32px,6vw,50px);line-height:1.15;margin:12px 0 6px;color:#fff}
+h1 em,h2 em{color:var(--lav)}
+.sub{font-family:'Playfair Display',serif;font-style:italic;color:var(--lav);font-size:18px}
+.moon{font-size:26px;color:var(--gold);letter-spacing:.3em}
+nav{position:sticky;top:0;z-index:20;background:rgba(23,15,37,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:none;border:1px solid transparent;color:var(--muted);padding:8px 13px;border-radius:999px;cursor:pointer}
+nav button.on{border-color:var(--gold);color:var(--gold);background:rgba(216,184,106,.08)}
+.tab{display:none;padding:34px 0 60px;animation:fade .35s ease}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:#fff;margin:6px 0 4px;line-height:1.25}
+.rule{width:70px;height:2px;background:linear-gradient(90deg,var(--gold),var(--violet));margin:8px 0 20px}
+h3{font-family:'Playfair Display',serif;font-weight:500;color:var(--lav);font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid .card{margin:0}
+.verdict{background:linear-gradient(135deg,#3a2760,#2f2147);border:1.5px solid var(--gold);border-radius:16px;padding:24px 26px;margin:6px 0 16px}
+.verdict p{font-family:'Playfair Display',serif;font-size:19px;line-height:1.6;color:#fff;margin:8px 0 0}
+.anchor{text-align:center;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:18px 8px;margin:22px 0}
+.anchor p{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:#fff;margin:8px 0 0}
+blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#f3ecfa;border-left:3px solid var(--gold);margin:12px 0;padding:2px 0 2px 16px}
+.here{display:inline-block;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(90deg,var(--gold),var(--violet));color:var(--plum);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.gentle{border:1px solid rgba(216,184,106,.5);background:rgba(216,184,106,.07);border-radius:12px;padding:14px 18px;margin:16px 0}
+.btn{display:inline-block;font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--plum);background:linear-gradient(90deg,var(--gold),var(--violet));border:0;padding:12px 20px;border-radius:999px;cursor:pointer}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}
+/* timeline */
+.seasons{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.seasons button{flex:1 0 auto;min-width:118px;background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:'Jost';text-align:left}
+.seasons button b{display:block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:400}
+.seasons button.on{border-color:var(--gold);color:#fff;background:#3a2760}
+.seasons button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--violet);margin-left:6px}
+.sec-label{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:16px 0 4px}
+.symbols{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.symbols span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--lav)}
+.preview{border:1px dashed rgba(183,156,240,.45);border-radius:12px;padding:12px 16px;color:var(--muted);font-style:italic;margin:10px 0}
+/* forms */
+label.q{display:block;font-family:'Playfair Display',serif;color:var(--lav);font-size:17px;margin:16px 0 6px}
+textarea,input[type=text]{width:100%;background:#1a1129;border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:'Jost';font-size:15.5px;padding:12px 14px;line-height:1.6}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--gold)}
+.saved{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--violet);text-transform:uppercase;min-height:16px;margin-top:4px}
+.sl{margin:12px 0}
+.sl .top{display:flex;justify-content:space-between;font-size:15px}
+.sl .top b{font-weight:400;color:var(--gold);font-family:'DM Mono',monospace}
+input[type=range]{width:100%;accent-color:#d8b86a}
+.chart{background:#1a1129;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+/* practices */
+.prac{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.prac input{margin-top:5px;width:18px;height:18px;accent-color:#d8b86a;flex:0 0 auto}
+.prac b{font-weight:500;color:#fff}
+.prac small{display:block;color:var(--muted);font-size:13.5px}
+.week{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.streak{font-family:'Playfair Display',serif;font-size:17px;color:var(--lav)}
+/* cards */
+.tcard{display:flex;gap:16px;align-items:flex-start}
+.tcard .art{flex:0 0 66px;height:104px;border-radius:8px;border:1.5px solid var(--gold);background:linear-gradient(160deg,#3a2760,#1f1530);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:var(--gold);font-size:22px;text-align:center}
+.pos{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+footer{text-align:center;padding:30px 18px 50px;color:var(--muted);font-size:13px;position:relative;z-index:1}
+footer .mono{display:block;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#3a2760;border:1px solid var(--gold);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:92vw;display:none;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast button{background:none;border:0;color:var(--gold);font-family:'DM Mono',monospace;letter-spacing:.12em;margin-left:10px;cursor:pointer}
+@media(max-width:560px){body{font-size:16px}.verdict p{font-size:17.5px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="sparkles" id="sp"></div>
+
+<header>
+<div class="frame"></div>
+<div class="moon">☾ ✦ ☽</div>
+<div class="mono" style="margin-top:10px">Your Personal VIP Dashboard</div>
+<h1>Jaclyn's <em>Union Blueprint</em></h1>
+<div class="sub">The Fool and the wide open year</div>
+<div class="mono" style="color:var(--muted);margin-top:16px;font-size:10.5px">December 2026 to December 2027 · Read by Luana Spirits</div>
+</header>
+
+<nav><div class="wrap" id="tabs">
+<button data-t="home" class="on">Home</button>
+<button data-t="year">Your Year</button>
+<button data-t="biz">River + Rise</button>
+<button data-t="talk">Aaron &amp; Clarity</button>
+<button data-t="check">Monthly Check-in</button>
+<button data-t="prac">Practices</button>
+<button data-t="journal">Journal</button>
+<button data-t="cards">Your Cards</button>
+<button data-t="support">Support</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="tab on" id="home">
+<div class="mono">Welcome home, beautiful soul</div>
+<h2>Your year, <em>at a glance</em></h2>
+<div class="rule"></div>
+
+<div class="verdict">
+<div class="mono">The heart of your Blueprint</div>
+<p>2027 is your Fool year: a wide open blank canvas, and a springboard for the next five to ten years. Aaron feels deep longing for you and is still very attracted to you, but he is carrying old pain and is most likely to avoid that final conversation. You are allowed to have clarity on this connection, even if he doesn't. Your guides say you don't need to change a thing about how you're showing up. And River + Rise is ready to be reborn.</p>
+</div>
+
+<div class="card" id="nowCard">
+<span class="here">You are here</span>
+<h3 id="nowTitle"></h3>
+<p id="nowText"></p>
+<blockquote id="nowQuote"></blockquote>
+<button class="btn ghost" data-go="year">See this season in full</button>
+</div>
+
+<div class="anchor">
+<div class="mono">Your anchor message for 2027</div>
+<p>"I am worthy, and I am already successful and abundant."</p>
+</div>
+
+<div class="card">
+<div class="mono">Today's message from your reading</div>
+<blockquote id="daily" style="margin-bottom:0"></blockquote>
+</div>
+
+<div class="grid">
+<div class="card"><div class="mono">The connection</div><p style="margin:6px 0 0">A real, longing soul bond (Six of Cups). "I'll never forget you." You revived parts of him he thought were gone.</p></div>
+<div class="card"><div class="mono">Your role</div><p style="margin:6px 0 0">Hold both truths at once: compassion for where he's at, and decisions based on what you deserve.</p></div>
+<div class="card"><div class="mono">Your next step</div><p style="margin:6px 0 0">Inner child work around worthiness and being celebrated, and your two-column business journal.</p></div>
+<div class="card"><div class="mono">What's coming in</div><p style="margin:6px 0 0">Success and new clients in spring, a window for new love in the fall, and Milk and Honey abundance to close your year.</p></div>
+</div>
+
+<div class="gentle">
+<div class="mono">How to use this space</div>
+<p style="margin:6px 0 0">Your full written reading is in the PDF I emailed you. This dashboard is your companion for the year. It moves with you season by season, and everything you write here stays private, saved only in this browser on this device. Bookmark it so you can come back anytime.</p>
+</div>
+</section>
+
+<!-- YEAR -->
+<section class="tab" id="year">
+<div class="mono">Your 2027 Love Forecast</div>
+<h2>Your year, <em>season by season</em></h2>
+<div class="rule"></div>
+<p class="lead">Tap a season. The glowing dot marks where you are now. Seasons ahead show a gentle preview, so you can let your year unfold as you go, or open them whenever you feel ready.</p>
+<div class="seasons" id="seasonBtns"></div>
+<div class="card" id="seasonCard"></div>
+<div class="gentle"><p style="margin:0">A forecast is never a doom and gloom prediction. These are the most likely paths as the energy stands now. You always have free will, and you are always empowered to shift things.</p></div>
+</section>
+
+<!-- BUSINESS -->
+<section class="tab" id="biz">
+<div class="mono">River + Rise</div>
+<h2>Your business, <em>reborn</em></h2>
+<div class="rule"></div>
+<p>Your guides said the block in your business is a mindset fix, not a lack of effort: an old belief that you have to hustle to deserve success. They asked you to journal on it in two columns, slowly, so the pattern can show itself. You might have an aha moment.</p>
+<blockquote>"An overworked mind cannot receive the right downloads to move forward."</blockquote>
+<div class="grid">
+<div class="card">
+<div class="mono">Column one</div>
+<label class="q" for="b1">Times in my business I felt completely alive and lost track of time. What was I doing, saying, thinking? What inspired it?</label>
+<textarea id="b1" data-save="biz1" placeholder="I felt most alive when..."></textarea>
+</div>
+<div class="card">
+<div class="mono">Column two</div>
+<label class="q" for="b2">Times I felt flat, burnt out, like nothing was moving. What was I doing, saying, thinking? How did I get there?</label>
+<textarea id="b2" data-save="biz2" placeholder="I felt flat when..."></textarea>
+</div>
+</div>
+<div class="card">
+<label class="q" for="b3">The pattern I notice between the two</label>
+<textarea id="b3" data-save="biz3" placeholder="What I'm noticing is..."></textarea>
+<label class="q" for="b4">Is there something I'm being called to close, or retire? (Spirit showed a "we're closed" sign.)</label>
+<textarea id="b4" data-save="biz4" placeholder="Something that no longer excites me is..."></textarea>
+<label class="q" for="b5">My energy exchange check: when I give a session, does what I give and receive feel equal?</label>
+<textarea id="b5" data-save="biz5" placeholder="Honestly, it feels..."></textarea>
+<div class="saved" id="bizSaved"></div>
+</div>
+<div class="gentle">
+<div class="mono">Send this to me when you're ready</div>
+<p style="margin:6px 0 12px">Once you've journaled, reply to my email with the structures you're working with, and your Human Design chart if you have it. I'll come back to you with ideas for running River + Rise in a way that's aligned with how you're designed to create.</p>
+<a class="btn ghost" href="mailto:luana@luanaspirits.com?subject=River%20%2B%20Rise%20%C2%B7%20my%20structures%20and%20Human%20Design">Email Luana</a>
+</div>
+</section>
+
+<!-- TALK -->
+<section class="tab" id="talk">
+<div class="mono">Aaron &amp; Your Clarity</div>
+<h2>Holding <em>both truths</em></h2>
+<div class="rule"></div>
+<p>Your guides showed why Aaron is stalling: old pain, and a fear of feeling it again. They also said that understanding him doesn't erase what you deserve. You can hold both at once.</p>
+<blockquote>"Even if he doesn't have clarity within himself, you are allowed to have clarity on the connection, and that's okay."</blockquote>
+<p class="lead">Whether or not you have a final conversation, these notes are just for you. Write slowly, and come back as often as you need.</p>
+
+<div class="card">
+<label class="q" for="t1">1 · What I understand now about where he's at</label>
+<textarea id="t1" data-save="talk1" placeholder="I can see that he..."></textarea>
+<label class="q" for="t2">2 · What I deserve, no matter what he chooses</label>
+<textarea id="t2" data-save="talk2" placeholder="I deserve..."></textarea>
+<label class="q" for="t3">3 · If we talk, what I want him to hear</label>
+<textarea id="t3" data-save="talk3" placeholder="I want you to know..."></textarea>
+<label class="q" for="t4">4 · My clarity on this connection, in my own words</label>
+<textarea id="t4" data-save="talk4" placeholder="What I know now is..."></textarea>
+<label class="q" for="t5">5 · However this goes, how I'll take care of myself</label>
+<textarea id="t5" data-save="talk5" placeholder="Afterwards, I'll..."></textarea>
+<div class="saved" id="talkSaved"></div>
+</div>
+
+<div class="gentle">
+<div class="mono">A message from his higher self</div>
+<p style="margin:6px 0 0">"Thank you so much for showing me so much patience and grace... I really remember, and am impacted in a positive way by, your kindness. It is something that sticks with me for the long term." Your guides said the love you show him is not wasted.</p>
+</div>
+</section>
+
+<!-- CHECK -->
+<section class="tab" id="check">
+<div class="mono">Monthly Check-in</div>
+<h2>Watch yourself <em>rise</em></h2>
+<div class="rule"></div>
+<p>Once a month, take two quiet minutes and check in with yourself. Over the year, the chart will show you how far you've come, especially on the days self-doubt creeps in and nothing seems to be moving.</p>
+<div class="card">
+<div class="mono" id="checkMonth"></div>
+<div id="sliders"></div>
+<label class="q" for="checkNote">One sentence about this month</label>
+<input type="text" id="checkNote" placeholder="This month I...">
+<div style="margin-top:14px"><button class="btn" id="saveCheck">Save this month</button></div>
+<div class="saved" id="checkSaved"></div>
+</div>
+<div class="chart" id="chart"></div>
+<div class="legend" id="legend"></div>
+</section>
+
+<!-- PRACTICES -->
+<section class="tab" id="prac">
+<div class="mono">Practices From Your Reading</div>
+<h2>Your weekly <em>rituals</em></h2>
+<div class="rule"></div>
+<p>These come straight from your guides' advice. This isn't a to-do list to be perfect at. Tick what you did this week, gently.</p>
+<div class="week" id="weekLabel"></div>
+<div id="pracList"></div>
+<p class="streak" id="pracCount"></p>
+</section>
+
+<!-- JOURNAL -->
+<section class="tab" id="journal">
+<div class="mono">Journal Prompts</div>
+<h2>Write it <em>out</em></h2>
+<div class="rule"></div>
+<p>Journaling came through as a very strong energy for you this year. Here are prompts for each season. Your answers save in this browser. Download a copy anytime to keep.</p>
+<div id="journalList"></div>
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="dl">Download my journal</button>
+</div>
+</section>
+
+<!-- CARDS -->
+<section class="tab" id="cards">
+<div class="mono">Card Library</div>
+<h2>The cards <em>in your reading</em></h2>
+<div class="rule"></div>
+<div id="cardList"></div>
+</section>
+
+<!-- SUPPORT -->
+<section class="tab" id="support">
+<div class="mono">You Are Not Alone</div>
+<h2>Your <em>support</em></h2>
+<div class="rule"></div>
+<p>Receiving support came through as an important theme for your year. As a Soul Path member, here is everything that's yours.</p>
+<div class="grid">
+<div class="card"><h3>Spiritual Love Healing Academy</h3><p>Your Premium access: the Divine Reparenting Method™ in Manifest Your Union, EFT tapping tutorials, live Q&amp;A calls and replays.</p><a class="btn ghost" href="https://www.skool.com/the-union-alignment-membership-3008" target="_blank" rel="noopener">Open the Academy</a></div>
+<div class="card"><h3>Your next session</h3><p>Each month, build your session and send it to me. If you're not sure what to focus on, just reply to my email and we'll choose together.</p><a class="btn ghost" href="https://readings.luanaspirits.com/redeem" target="_blank" rel="noopener">Build my session</a></div>
+<div class="card"><h3>Business coaching</h3><p>From month two, you can use your credits for a 1:1 coaching call instead of a reading, if you'd love support with River + Rise.</p><a class="btn ghost" href="mailto:luana@luanaspirits.com?subject=Business%20coaching%20call">Ask me about it</a></div>
+<div class="card"><h3>Questions about your reading</h3><p>If anything comes up as you move through your year, reply to my email or write to me anytime. I'm here.</p><a class="btn ghost" href="mailto:luana@luanaspirits.com?subject=My%20Union%20Blueprint">Email Luana</a></div>
+</div>
+<div class="gentle">
+<div class="mono">If things ever feel too heavy</div>
+<p style="margin:6px 0 0">Please reach out to someone you trust, your doctor, or a counsellor. In Canada and the US, you can call or text <b>988</b> any time, day or night. If you are ever in danger, call <b>911</b>. Asking for help is one of the bravest, most loving things you can do for yourself.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<span class="mono">✦ Luana Spirits ✦</span>
+With love, Luana 💜 · luana@luanaspirits.com<br>
+This forecast reflects the energy at the time of reading. You always have free will.
+</footer>
+
+<div class="toast" id="toast">💜 Bookmark this page so you can come back all year. <button id="toastX">Got it</button></div>
+
+<script>
+(function(){
+/* storage, safely */
+var KEY='jaclyn2027_';
+function get(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch(e){return false}}
+
+/* sparkles */
+var sp=document.getElementById('sp'),cols=['#d8b86a','#b79cf0','#d9c9f7'];
+for(var i=0;i<46;i++){var s=document.createElement('i'),z=Math.random()*3+1.5;s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;background:'+cols[i%3]+';animation-delay:'+(Math.random()*4)+'s;box-shadow:0 0 6px '+cols[i%3];sp.appendChild(s)}
+
+/* tabs */
+var btns=document.querySelectorAll('#tabs button');
+function show(t){btns.forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('on',s.id===t)});window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});try{history.replaceState(null,'','#'+t)}catch(e){}}
+btns.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+if(location.hash&&document.getElementById(location.hash.slice(1)))show(location.hash.slice(1));
+
+/* seasons */
+var S=[
+{id:'s1',label:'Now · Q1',range:'Dec 2026 to Mar 2027',start:'2026-12-01',end:'2027-03-31',title:'Rest and receive',
+preview:'Your feminine season: vision boards, rest, journaling, and divine downloads.',
+you:'Lots of changes, and a lot of manifesting. This is your planning, visioning, manifesting phase: vision boarding, journaling, meditation and rest. Take several hours each day to fully shift your focus away from your business, because the puzzle pieces are rearranging themselves. Get a new notebook just for your business and make it pretty. These three months are all about building self-trust, even if you go back to the drawing board on some structures.',
+him:'You are likely to be in contact with Aaron this quarter, maybe two significant interactions. His energy feels tired and fed up, on and off, still in emotional pain and a bit shaky. He may feel like he is lagging behind you. Things feel a little sparse, but your guides said: "This is not the end."',
+advice:'"An overworked mind cannot receive the right downloads to move forward." If nothing is moving, it isn\'t a verdict. It\'s a sacred pause. Take your own advice.',
+symbols:['Three of Wands','Four of Swords','Queen of Swords','A light bulb','The number 2','Sacred pause']},
+{id:'s2',label:'Q2',range:'Apr to Jun 2027',start:'2027-04-01',end:'2027-06-30',title:'Success, with boundaries',
+preview:'Your foot on the gas pedal. New clients, abundance, and physical results.',
+you:'Success comes through, and your business may really start taking off. More clients, more leads, a lot more opportunities (the Chariot, the Ace and Nine of Pentacles). This is when the physical results come in after Q1\'s manifesting. Your masculine energy kicks in now that you have clarity. Set clear expectations and terms, and watch for overgiving and people pleasing.',
+him:'His energy has gone quiet, especially around May. The connection may feel like it has faded, or he hasn\'t stepped up. You may hear yourself ask, "Did I do the right thing?"',
+advice:'"Your attention and your time is your life force energy." Don\'t be afraid to raise your prices where it\'s needed. And in May, remind yourself: you did the right thing. You can trust yourself.',
+symbols:['The Chariot','Six of Pentacles reversed','Nine of Swords','A gas pedal','The Fool','"Did I do the right thing?"']},
+{id:'s3',label:'Q3',range:'Jul to Sep 2027',start:'2027-07-01',end:'2027-09-30',title:'Steady rhythm, strong boundaries',
+preview:'A full, busy season. Pour back into yourself and protect your peace.',
+you:'A steady rhythm in your business, especially in July, and maybe a little overbooked. There may be a transition, and some heaviness, with many moving pieces. You might feel called to focus on your daughters or family. Settle and regulate your nervous system. EFT tapping can help. Enjoy your newfound independence.',
+him:'Aaron\'s energy doesn\'t come through this quarter. He may be on his own healing journey, and you\'ve accepted that. With Matt, some karmic cycles or co-parenting disagreements may resurface. It feels temporary.',
+advice:'Have really strong, unshakeable boundaries. Allow yourself to say no, put your phone down during your alone time, and remember you are not obligated to carry anyone else\'s stress.',
+symbols:['Six of Swords','Temperance','The Empress reversed','The Devil','A phone put down','EFT tapping']},
+{id:'s4',label:'Q4',range:'Oct to Dec 2027',start:'2027-10-01',end:'2027-12-31',title:'Milk and honey',
+preview:'A window of opportunity for love, big business moves, and real abundance.',
+you:'You become more social: meet ups, group events, collaborating with other business owners. A window of opportunity for love opens, with new sparks (Ace of Wands, Ace of Cups), maybe three significant connections. You\'re also making big moves in your business. By the end of 2027 you feel happy, thriving, abundant and proud of yourself.',
+him:'Things with Matt may be resolving, as his stubborn energy melts away and the air clears. He may feel triggered that you\'re doing well, but that\'s not your responsibility.',
+advice:'"Not everyone can come with you to this phase of your life." Let yourself receive support, compliments and testimonials, and let them help you see yourself clearly.',
+symbols:['Ace of Wands','Ace of Cups','The number 3','Meet up','Milk and Honey','"Window of opportunity for love"']}
+];
+var today=new Date(),todayStr=today.toISOString().slice(0,10);
+var cur=0;S.forEach(function(s,i){if(todayStr>=s.start)cur=i});
+if(todayStr>'2027-12-31')cur=3;
+var sb=document.getElementById('seasonBtns'),sc=document.getElementById('seasonCard'),opened=get('opened',{});
+function renderSeason(i,force){
+  [].forEach.call(sb.children,function(b,j){b.classList.toggle('on',j===i)});
+  var s=S[i],future=i>cur&&!opened[s.id]&&!force,h='';
+  h+=(i===cur?'<span class="here">You are here</span>':'')+'<div class="mono">'+s.range+'</div><h3 style="font-size:23px;margin-top:4px">'+s.title+'</h3>';
+  if(future){h+='<div class="preview">'+s.preview+'</div><button class="btn ghost" id="openS">Open this season</button>';}
+  else{
+    h+='<div class="sec-label">For you</div><p>'+s.you+'</p>';
+    h+='<div class="sec-label">Love &amp; your connections</div><p>'+s.him+'</p>';
+    h+='<div class="sec-label">Your guides’ advice</div><blockquote>'+s.advice+'</blockquote>';
+    h+='<div class="sec-label">Signs from this season</div><div class="symbols">'+s.symbols.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>';
+  }
+  sc.innerHTML=h;
+  var o=document.getElementById('openS');if(o)o.onclick=function(){opened[s.id]=1;set('opened',opened);renderSeason(i,true)};
+}
+S.forEach(function(s,i){var b=document.createElement('button');b.innerHTML='<b>'+s.label+(i===cur?'<span class="dot"></span>':'')+'</b>'+s.range;b.onclick=function(){renderSeason(i)};sb.appendChild(b)});
+renderSeason(cur);
+var n=S[cur];document.getElementById('nowTitle').textContent=n.range+' · '+n.title;
+document.getElementById('nowText').textContent=n.preview;
+document.getElementById('nowQuote').textContent='"'+n.advice.split('"')[1]+'"';
+
+/* daily message */
+var M=["I will get what it is that I want and deserve, period.","I am worthy, and I am already successful and abundant.","You are allowed to have clarity on the connection, even if he doesn't.","You can hold both truths at once.","Staying anchored in your own peace is the beautiful river of energy that carries this forward.","An overworked mind cannot receive the right downloads to move forward.","Your attention and your time is your life force energy.","Not everyone can come with you to this phase of your life."];
+var doy=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5);
+document.getElementById('daily').textContent='"'+M[doy%M.length]+'"';
+
+/* conversation notes */
+document.querySelectorAll('[data-save]').forEach(function(t){t.value=get(t.dataset.save,'');var tm;t.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){var ok=set(t.dataset.save,t.value);(t.closest('.tab').querySelector('.saved')||{}).textContent=ok?'Saved privately on this device':'Your browser isn’t saving right now, so copy your words somewhere safe'},500)})});
+
+/* check-in */
+var DIM=[['peace','Peace','#d8b86a'],['worth','Self-worth','#b79cf0'],['flow','Creative flow','#d9c9f7'],['bounds','Boundaries','#e7a6c9'],['rest','Rest','#8fd0c4']];
+var mk=todayStr.slice(0,7),checks=get('checks',{}),curC=checks[mk]||{};
+var monthName=today.toLocaleString('en-US',{month:'long',year:'numeric'});
+document.getElementById('checkMonth').textContent='Check-in for '+monthName;
+var sl=document.getElementById('sliders');
+DIM.forEach(function(d){var v=curC[d[0]]||5;var w=document.createElement('div');w.className='sl';w.innerHTML='<div class="top"><span>'+d[1]+'</span><b id="v_'+d[0]+'">'+v+'</b></div><input type="range" min="1" max="10" value="'+v+'" id="r_'+d[0]+'" aria-label="'+d[1]+'">';sl.appendChild(w);w.querySelector('input').oninput=function(e){document.getElementById('v_'+d[0]).textContent=e.target.value}});
+document.getElementById('checkNote').value=curC.note||'';
+document.getElementById('saveCheck').onclick=function(){var o={};DIM.forEach(function(d){o[d[0]]=+document.getElementById('r_'+d[0]).value});o.note=document.getElementById('checkNote').value;checks[mk]=o;var ok=set('checks',checks);document.getElementById('checkSaved').textContent=ok?'Saved for '+monthName+' 💜':'Your browser isn’t saving right now';drawChart()};
+function drawChart(){
+  var keys=Object.keys(checks).sort(),el=document.getElementById('chart'),W=640,H=230,p=34;
+  if(!keys.length){el.innerHTML='<p class="lead" style="margin:6px">Your chart appears after your first check-in.</p>';document.getElementById('legend').innerHTML='';return}
+  var x=function(i){return keys.length===1?W/2:p+i*(W-2*p)/(keys.length-1)},y=function(v){return H-p-(v-1)*(H-2*p)/9};
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Monthly check-in chart">';
+  [1,5,10].forEach(function(v){g+='<line x1="'+p+'" x2="'+(W-p)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(183,156,240,.18)"/><text x="8" y="'+(y(v)+4)+'" fill="#b9a9cf" font-size="11">'+v+'</text>'});
+  DIM.forEach(function(d){var pts=keys.map(function(k,i){return x(i)+','+y(checks[k][d[0]]||5)}).join(' ');g+='<polyline points="'+pts+'" fill="none" stroke="'+d[2]+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';keys.forEach(function(k,i){g+='<circle cx="'+x(i)+'" cy="'+y(checks[k][d[0]]||5)+'" r="3.5" fill="'+d[2]+'"/>'})});
+  keys.forEach(function(k,i){var dt=new Date(k+'-15');g+='<text x="'+x(i)+'" y="'+(H-8)+'" fill="#b9a9cf" font-size="11" text-anchor="middle">'+dt.toLocaleString('en-US',{month:'short'})+' '+String(dt.getFullYear()).slice(2)+'</text>'});
+  el.innerHTML=g+'</svg>';
+  document.getElementById('legend').innerHTML=DIM.map(function(d){return '<span><i style="background:'+d[2]+'"></i>'+d[1]+'</span>'}).join('');
+}
+drawChart();
+
+/* practices */
+var P=[['Business-free hours','Several hours today to fully shift your focus away from River + Rise.'],['Journal or vision board','Pour your creative energy into your business notebook.'],['Inner child time','The Divine Reparenting Method in the Academy, with your six-year-old self.'],['Celebrate a win','Name one thing you achieved, and let yourself be proud.'],['Protect my energy','Say no, put the phone down, or keep a business detail private.'],['Say my affirmation','I will get what it is that I want and deserve, period.'],['Water and a walk','Grounding, especially after healing or a heavy day.']];
+var d0=new Date(today);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));var wk=d0.toISOString().slice(0,10);
+document.getElementById('weekLabel').textContent='Week of '+d0.toLocaleString('en-US',{month:'long',day:'numeric'});
+var pr=get('prac',{}),cw=pr[wk]||[],pl=document.getElementById('pracList');
+function count(){var t=0;Object.keys(pr).forEach(function(k){t+=pr[k].length});document.getElementById('pracCount').textContent=t?('You’ve shown up for yourself '+t+' time'+(t>1?'s':'')+' on this dashboard. Your guides see every one. ✨'):''}
+P.forEach(function(p,i){var l=document.createElement('label');l.className='prac';l.innerHTML='<input type="checkbox" '+(cw.indexOf(i)>-1?'checked':'')+'><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div>';l.querySelector('input').onchange=function(e){cw=pr[wk]||[];if(e.target.checked){if(cw.indexOf(i)<0)cw.push(i)}else cw=cw.filter(function(x){return x!==i});pr[wk]=cw;set('prac',pr);count()};pl.appendChild(l)});
+count();
+
+/* journal */
+var J=[['Dec 2026 to Mar 2027',['What does rest look like for me this week, without guilt?','What is my business trying to tell me in this sacred pause?','What does my inner six-year-old need to hear about her achievements?']],
+['Apr to Jun 2027',['What does a fair energy exchange feel like for me?','Where am I tempted to overgive, and what will I say instead?','What do I want to remember in May? (You did the right thing. You can trust yourself.)']],
+['Jul to Sep 2027',['What does my nervous system need right now?','Where do I need a stronger boundary, and with whom?','How am I enjoying my newfound independence?']],
+['Oct to Dec 2027',['Who am I meeting, and how do they make me feel?','Who can\'t come with me into this next phase, and how do I let that be okay?','What am I proud of from this year?']]];
+var jl=document.getElementById('journalList'),jd=get('journal',{});
+J.forEach(function(sec,si){var c=document.createElement('div');c.className='card';c.innerHTML='<div class="mono">'+sec[0]+'</div>';sec[1].forEach(function(q,qi){var id='j'+si+'_'+qi;var lab=document.createElement('label');lab.className='q';lab.htmlFor=id;lab.textContent=q;var ta=document.createElement('textarea');ta.id=id;ta.value=jd[id]||'';var tm;ta.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){jd[id]=ta.value;set('journal',jd)},500)};c.appendChild(lab);c.appendChild(ta)});jl.appendChild(c)});
+document.getElementById('dl').onclick=function(){var out='My 2027 Journal\nJaclyn\n\n';J.forEach(function(sec,si){out+='== '+sec[0]+' ==\n\n';sec[1].forEach(function(q,qi){out+=q+'\n'+(jd['j'+si+'_'+qi]||'')+'\n\n'})});out+='== River + Rise ==\n\n';['biz1','biz2','biz3','biz4','biz5'].forEach(function(k,i){out+=document.querySelector('label[for=b'+(i+1)+']').textContent+'\n'+get(k,'')+'\n\n'});out+='== Aaron and My Clarity ==\n\n';['talk1','talk2','talk3','talk4','talk5'].forEach(function(k,i){out+=document.querySelector('label[for=t'+(i+1)+']').textContent+'\n'+get(k,'')+'\n\n'});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/plain'}));a.download='My-2027-Journal.txt';document.body.appendChild(a);a.click();a.remove()};
+
+/* cards */
+var C=[['0','The Fool','The theme of your whole year · pulled five or six times','A wide open blank canvas, an egg, the birth of something new. Adventure, new beginnings, and taking leaps of faith even when you don\'t know the outcome.'],
+['6','Six of Cups','What\'s alive in his heart','A longing soul connection. "I\'ll never forget you. I\'ll always miss you." Your connection revived parts of him he thought were long gone.'],
+['K','King of Pentacles reversed','His physical attraction','Yes, he is very attracted to you. The reversal reflects his own insecurity about his body, not anything about you.'],
+['9','Nine of Wands','What he won\'t say','How tired and weary he feels, watching his back in relationships. "I\'ve been burned before."'],
+['3','Three of Swords','His openness to the final talk','He expects it to be painful and wants to avoid it. "I don\'t want to feel that pain again."'],
+['9','Nine of Pentacles','Your divine union','Your self-worth, affirmed. The energies guiding you don\'t mess around, and if he doesn\'t step up, you realign with the right person.'],
+['Y','Yang reversed','What to release','Stepping away from hustle culture. Running River + Rise from a more relaxed, feminine energy.'],
+['H','The Hermit','Where to put your energy','Introspection, shadow work and journaling about the emotional side of your business.'],
+['J','Judgement','Your aligned client','You help clients bring unhealed pain to the surface so they can move through it.'],
+['3','Three of Cups','Clean closure with Matt','Amicable and social. The distance helps things cool down.'],
+['M','Milk and Honey','The end of your 2027','The taste of prosperity, nurturing abundance, and trusting that your needs will be met.']];
+var cl=document.getElementById('cardList');
+C.forEach(function(c){var d=document.createElement('div');d.className='card tcard';d.innerHTML='<div class="art">'+c[0]+'</div><div><div class="pos">'+c[2]+'</div><h3 style="margin-top:4px">'+c[1]+'</h3><p style="margin:0">'+c[3]+'</p></div>';cl.appendChild(d)});
+
+/* bookmark toast */
+if(!get('seen',false)){var t=document.getElementById('toast');setTimeout(function(){t.style.display='block'},1500);document.getElementById('toastX').onclick=function(){t.style.display='none';set('seen',true)}}
+})();
+</script>
+</body>
+</html>
